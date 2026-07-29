@@ -1,58 +1,97 @@
-# pokemon — Live Coding Starter Project
+# Pokémon – SwiftUI Live Coding Exercise
 
-A ready-to-clone Xcode project for live SwiftUI interviews. The networking
-layer and data models are fully built; the candidate's job is to build the UI.
+This repository contains a starter Xcode project for the live coding interview.
+
+Your task is to build the user interface using **SwiftUI** while consuming the provided API layer. The networking code and data models have already been implemented, so you can focus on the UI and application architecture.
 
 ## Requirements
 
-- Xcode 16+ (uses `objectVersion = 56`, generated Info.plist)
-- iOS 17.0+ deployment target (so `@Observable`, `NavigationStack`, and modern
-  SwiftUI APIs are all available)
-- No API key, no `.env`, no secrets — PokeAPI (https://pokeapi.co) requires
-  no authentication. Candidate just needs internet access on the simulator.
+* Xcode 16 or later
+* iOS 17.0+
+* Internet connection (the project uses the public PokeAPI)
+* No API keys or additional setup required
 
-## What's already built
+---
 
-- `Models/PokemonListItem.swift` — decodes the `/pokemon` list endpoint,
-  exposes a stable `id`, and a computed `spriteURL` so list rows can show an
-  image without an extra network round-trip.
-- `Models/PokemonDetail.swift` — decodes the `/pokemon/{name}` detail
-  endpoint: types, stats, height/weight (with unit conversion helpers), and
-  sprite/official-artwork URLs.
-- `Networking/PokemonService.swift` — `async throws` methods
-  `fetchPokemonList(limit:offset:)` and `fetchPokemonDetail(name:)`. Candidate
-  calls these directly; no URLSession knowledge required.
-- `Networking/NetworkError.swift` — typed errors (`invalidURL`,
-  `requestFailed`, `invalidResponse`, `decodingFailed`, `serverError`), useful
-  if you want to see how they handle/display errors.
+## What's Already Implemented
 
-## What's intentionally left blank
+The following components are provided:
 
-`Views/ContentView.swift` has TODO comments and a placeholder body. The
-candidate builds:
+### Models
 
-1. A list of Pokémon (name + sprite) — tests `List`/`LazyVStack`,
-   `AsyncImage`, basic state (`@State`, `.task`)
-2. Tap-through to a detail screen — tests `NavigationStack`,
-   `NavigationLink`, passing data between views
-3. (stretch) Search/filter by name — tests state + filtering logic
-4. (stretch) Loading and error states — tests handling async state beyond
-   the happy path
+* `Models/PokemonListItem.swift`
 
-They're free to restructure the file, add a ViewModel, split into more
-views — whatever architecture they're comfortable with. The starter
-intentionally doesn't impose MVVM/MV/TCA so you can see their own judgment.
+  * Decodes the Pokémon list endpoint.
+  * Provides a stable `id`.
+  * Includes a computed `spriteURL` for displaying Pokémon images.
 
-## Quick sanity check before the interview
+* `Models/PokemonDetail.swift`
 
-Clone fresh, open `pokemon.xcodeproj`, and run on a simulator. You
-should see a navigation bar titled "Pokédex" and the placeholder text
-"Build the Pokémon list here". If it doesn't build, check that Xcode's
-selected scheme is "pokemon" and the deployment target matches your
-Xcode version's available simulators.
+  * Decodes the Pokémon detail endpoint.
+  * Includes Pokémon types, stats, height, weight, sprite URLs, and official artwork.
 
-## API reference for your own notes
+### Networking
 
-- List: `GET https://pokeapi.co/api/v2/pokemon?limit=151&offset=0`
-- Detail: `GET https://pokeapi.co/api/v2/pokemon/{name or id}`
-- No auth, no rate-limit headers to manage for an interview-length session.
+* `Networking/PokemonService.swift`
+
+  * `fetchPokemonList(limit:offset:)`
+  * `fetchPokemonDetail(name:)`
+
+  Both methods use Swift's `async/await`, so you can call them directly without implementing any networking logic.
+
+* `Networking/NetworkError.swift`
+
+  * Provides typed networking errors that you may use when handling failures.
+
+---
+
+## Your Tasks
+
+Build the UI using SwiftUI.
+
+### Required
+
+1. Display a list of Pokémon.
+
+   * Show each Pokémon's name.
+   * Display its sprite image.
+   * Load the data using the provided API.
+
+2. Navigate to a detail screen.
+
+   * Tapping a Pokémon should navigate to a detail view.
+   * Display relevant information from the detail endpoint (for example: artwork, types, height, weight, stats, etc.).
+
+### Optional (Stretch Goals)
+
+* Add search/filter functionality by Pokémon name.
+* Display loading states while data is being fetched.
+* Handle and display networking errors gracefully.
+* Feel free to organise the code using your preferred architecture (MVVM, Observable objects, separate views, etc.).
+
+---
+
+## Starter State
+
+`Views/ContentView.swift` contains a placeholder implementation with TODO comments. You are free to modify it, split it into multiple views, or introduce additional files as needed.
+
+---
+
+## API Reference
+
+List Pokémon
+
+```
+GET https://pokeapi.co/api/v2/pokemon?limit=151&offset=0
+```
+
+Get Pokémon Details
+
+```
+GET https://pokeapi.co/api/v2/pokemon/{name or id}
+```
+
+No authentication is required.
+
+Good luck, and have fun!
+
